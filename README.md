@@ -12,7 +12,8 @@ sudo apt-get install libgtk-4-dev libgtkmm-4.0-dev libjsoncpp-dev
 ```
 
 ## Dépendances Windows
-- Installer MYS2
+- Installer [MSYS2](https://www.msys2.org/)
+- En utilisant UCRT64, installer les dépendances avec l'outil pacman:
 
 ```
 pacman -Syu
@@ -48,7 +49,7 @@ cmake --build .
 
 ## Wiki
 
-https://somos-project.fr/dokuwiki/doku.php?id=start
+Plus d'informations dans le [wiki](https://somos-project.fr/dokuwiki/doku.php?id=start).
 
 ## Example
 ![alt text](https://github.com/ENSM-Nantes/ShipEditor/blob/main/res/Screenshot_ShipEditorv3.3.png)
