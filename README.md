@@ -1,19 +1,18 @@
 # Ship Editor
 
-## Fonctionnalités principales
-- Pouvoir choisir facilement un des bâteaux utilisables
-- Pouvoir observer quels bâteaux sont utilisables
-- Modifier les presets de bâteaux, ajouter/supprimer/customiser des presets
-- Pouvoir observer les caractéristiques des différents presets des bâteaux
+## Main features
+- View the ships available in the simulator
+- Add or remove ships
+- Edit ship characteristics
 
-## Dépendances Linux
+## Linux dependencies
 ```
 sudo apt-get install libgtk-4-dev libgtkmm-4.0-dev libjsoncpp-dev
 ```
 
-## Dépendances Windows
-- Installer [MSYS2](https://www.msys2.org/)
-- En utilisant UCRT64, installer les dépendances avec l'outil pacman:
+## Windows dependencies
+- Install [MSYS2](https://www.msys2.org/)
+- In the UCRT64 environment, install the dependencies with pacman:
 
 ```
 pacman -Syu
@@ -25,7 +24,7 @@ pacman -S mingw-w64-ucrt-x86_64-toolchain
 
 ```
 
-## Compilation sur Linux
+## Building on Linux
 ```
 mkdir build
 cd build
@@ -33,7 +32,7 @@ cmake ../src
 make
 ```
 
-## Compilation sur Windows
+## Building on Windows
 ```
 cd src
 windres resources.rc -o resources.o
@@ -44,12 +43,12 @@ cmake ../src
 cmake --build .
 ```
 
-## Génération installeur Win64
-- Exécuter install.nsi depuis install/
+## Building the Win64 installer
+- Run `install.nsi` from the `install/` folder
 
 ## Wiki
 
-Plus d'informations dans le [wiki](https://somos-project.fr/dokuwiki/doku.php?id=start).
+More information is available in the [wiki](https://github.com/ENSM-Nantes/bc/wiki/ShipEditor).
 
 ## Example
 ![alt text](https://github.com/ENSM-Nantes/ShipEditor/blob/main/res/Screenshot_ShipEditorv3.3.png)
