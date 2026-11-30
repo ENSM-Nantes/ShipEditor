@@ -55,7 +55,7 @@ void InputArea::set(std::string *ref_var)
   if (ref_var == nullptr) mType = TYPE_NULL;
 }
 
-void InputArea::init(std::string str, std::string *ref_var, bool aIsDescription) 
+void InputArea::init(std::string str, std::string *ref_var, bool aIsDescription, int aWidth, int aHeight) 
 {  
   set(ref_var);
   
@@ -70,7 +70,7 @@ void InputArea::init(std::string str, std::string *ref_var, bool aIsDescription)
     }
   else
     {
-      mScrolledWindow.set_size_request(1024, 128);
+      mScrolledWindow.set_size_request(aWidth, aHeight);
       mTextEntry.set_wrap_mode(Gtk::WrapMode::WORD);
       mScrolledWindow.set_child(mTextEntry);
       mScrolledWindow.set_policy(Gtk::PolicyType::AUTOMATIC, Gtk::PolicyType::AUTOMATIC);
@@ -240,6 +240,9 @@ void InputArea::update()
       raw_text = mVectorEntry[i].get_buffer()->get_text();
       var_vector[i] = std::stof(raw_text);
     }
+  } else if (mType == TYPE_STRING && mIsScrollable) {
+    // Copy the text, even when empty, so that the field can be cleared
+    *var_str = mTextEntry.get_buffer()->get_text();
   } else if (mType != TYPE_NULL) {
     // Convert the EntryBuffer into a string
     std::string raw_text = mOneEntry.get_buffer()->get_text();
@@ -267,20 +270,6 @@ void InputArea::update()
 	}
 		  
       }
-
-    if(mIsScrollable) {
-      raw_text = mTextEntry.get_buffer()->get_text();
-      if(!raw_text.empty())
-        {
-	  switch(mType) {
-	  case TYPE_STRING:
-	    *var_str = raw_text;
-	    break;
-	  default:
-	    break;
-	  }
-        }
-    }
   }
 }
 
@@ -316,7 +305,9 @@ void InputArea::refresh()
       break;
     }
 
-    if (raw_text.length()) {
+    // An empty string must also be displayed, otherwise the text of the
+    // previously selected boat would remain
+    if (raw_text.length() || mType == TYPE_STRING) {
       mOneEntry.get_buffer()->set_text(raw_text);
       mTextEntry.get_buffer()->set_text(raw_text);
     }

@@ -8,7 +8,8 @@
 	"imo" : 0,
 	"callSign" : "XX",
 	"dest" : "XXXX",
-	"desc" : "Description or additionnal informations"
+	"desc" : "Description or additionnal informations",
+	"credits" : ""
     },
     "initialSpeed": [ 0, 0, 0 ],
     "geoParams": {

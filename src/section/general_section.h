@@ -6,7 +6,7 @@
 #include "../BoatManager.hpp"
 #include "section.h"
 
-#define GENERAL_INPUT_COUNT 9
+#define GENERAL_INPUT_COUNT 10
 
 using namespace Gtk;
 
@@ -23,8 +23,8 @@ public:
 protected:
   Grid mGrid;
 
-  InputArea mBoatName, mImgName, mTypeStr, mType, mDescription, mMmsi, mImo, mCallSign, mDestination;
-  InputArea *mInputList[GENERAL_INPUT_COUNT] = {&mBoatName, &mImgName, &mTypeStr, &mType, &mDescription, &mMmsi, &mImo, &mCallSign, &mDestination};
+  InputArea mBoatName, mImgName, mTypeStr, mType, mDescription, mMmsi, mImo, mCallSign, mDestination, mCredits;
+  InputArea *mInputList[GENERAL_INPUT_COUNT] = {&mBoatName, &mImgName, &mTypeStr, &mType, &mDescription, &mMmsi, &mImo, &mCallSign, &mDestination, &mCredits};
 
 };
 

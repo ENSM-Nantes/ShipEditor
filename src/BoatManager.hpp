@@ -196,6 +196,7 @@ struct Boat
   int mmsi;
   int imo;
   std::string callSign;
+  std::string credits;
   bool hasGPS;
   bool hasDepthSounder;
   bool hasRadar;

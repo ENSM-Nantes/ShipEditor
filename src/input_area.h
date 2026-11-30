@@ -26,7 +26,7 @@ public:
 
   void initLayout(bool aIsScrollable);
   
-  void init(std::string str, std::string *ref_var, bool aIsDescription=false);
+  void init(std::string str, std::string *ref_var, bool aIsDescription=false, int aWidth=1024, int aHeight=128);
   void init(std::string str, int *ref_var);
   void init(std::string str, float *ref_var, bool aIsSensitive=true);
   void init(std::string str, double *ref_var);
