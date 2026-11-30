@@ -59,6 +59,7 @@ void BoatManager::ParseGeneral(Boat& aBoat, Json::Value& aJsonRoot)
   aBoat.mmsi = aJsonRoot["general"]["mmsi"].asInt();
   aBoat.imo = aJsonRoot["general"]["imo"].asInt();
   aBoat.callSign = aJsonRoot["general"]["callSign"].asString();
+  aBoat.credits = aJsonRoot["general"]["credits"].asString();
 }
 
 void BoatManager::SetGeneral(Boat& aBoat, Json::Value& aJsonRoot)
@@ -72,6 +73,7 @@ void BoatManager::SetGeneral(Boat& aBoat, Json::Value& aJsonRoot)
   aJsonRoot["general"]["mmsi"] = aBoat.mmsi;
   aJsonRoot["general"]["imo"] = aBoat.imo;
   aJsonRoot["general"]["callSign"] = aBoat.callSign;
+  aJsonRoot["general"]["credits"] = aBoat.credits;
 }
 
 void BoatManager::ParseDepth(Boat& aBoat, Json::Value& aJsonRoot)

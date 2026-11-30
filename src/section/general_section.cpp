@@ -19,6 +19,7 @@ GeneralSection::GeneralSection():
   mImo.getBox().show();
   mCallSign.getBox().show();
   mDestination.getBox().show();
+  mCredits.getBox().show();
   
   // Fill the grid
   mGrid.attach(mBox, 0, 0);
@@ -32,6 +33,7 @@ GeneralSection::GeneralSection():
   mGrid.attach(mCallSign.getBox(), 0, 5, 2, 1);
   mGrid.attach(mDestination.getBox(), 1, 5, 2, 1);
   mGrid.attach(mDescription.getBox(), 0, 6, 2, 1);
+  mGrid.attach(mCredits.getBox(), 0, 7, 2, 1);
   
   mGrid.set_row_spacing(10);
   mGrid.set_margin_bottom(10);
@@ -52,6 +54,7 @@ void GeneralSection::set()
   mImo.set(&mBoat->imo);
   mCallSign.set(&mBoat->callSign);
   mDestination.set(&mBoat->dest);
+  mCredits.set(&mBoat->credits);
 }
 
 void GeneralSection::init()
@@ -65,6 +68,7 @@ void GeneralSection::init()
   mImo.init("IMO : ", &mBoat->imo);
   mCallSign.init("Call Sign : ", &mBoat->callSign);
   mDestination.init("Destination : ", &mBoat->dest);
+  mCredits.init("Credits : ", &mBoat->credits, true, 512, 64);
 }
 
 
